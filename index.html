@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Groundwater Flow Lab</title>
+<style>
+:root{--bg:#f2f9ff;--card:#fff;--ink:#0b2540;--mut:#5b7089;--bd:#d6e8f7;--b:#0a84ff;--t:#0fb5a6;--o:#ff8a3d;--soft:#eaf4ff;--soil:#f6e3b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1625;--card:#12233a;--ink:#e6f1ff;--mut:#93a9c4;--bd:#223a58;--b:#4aa3ff;--t:#2dd4bf;--o:#ff9a55;--soft:#183050;--soil:#3b3226}}
+:root[data-theme=dark]{--bg:#0a1625;--card:#12233a;--ink:#e6f1ff;--mut:#93a9c4;--bd:#223a58;--b:#4aa3ff;--t:#2dd4bf;--o:#ff9a55;--soft:#183050;--soil:#3b3226}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px}
+.brand{font-weight:800;color:var(--ink);text-decoration:none}nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--b);font-weight:700;padding:5px 13px;border-radius:99px;background:var(--soft);font-size:.88rem}nav a.on{background:var(--b);color:#fff}
+main{max-width:1000px;margin:auto;padding:0 14px 40px}.page{display:none;animation:in .35s}.page.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.hero{text-align:center;padding:36px 8px 10px}.hero h1{margin:6px 0;font-size:clamp(26px,5.5vw,44px);line-height:1.15}.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--b);font-weight:800}
+.sub{color:var(--mut);margin:4px 0}.wave{display:block;width:100%;height:50px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.mc{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:0 6px 24px #0a84ff18;transition:.2s}.mc:hover{transform:translateY(-4px);border-color:var(--b)}
+.mc .ic{font-size:2rem}.mc h3{margin:6px 0 2px}.mc span{color:var(--b);font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 6px 24px #0a84ff12}
+.ph{padding:22px 0 4px}.badge{display:inline-block;background:var(--b);color:#fff;border-radius:99px;padding:2px 12px;font-size:.78rem;font-weight:800}.ph h2{margin:6px 0 0;font-size:clamp(22px,4vw,32px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.steps div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:.92rem}.steps b{color:var(--b)}
+canvas{width:100%;height:auto;display:block;border-radius:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0}.ctl input[type=range]{flex:1;min-width:150px;accent-color:var(--b)}
+button,.btn{border:0;border-radius:10px;padding:8px 16px;font-weight:700;color:#fff;background:var(--b);cursor:pointer;text-decoration:none;font-size:.95rem}button.g{background:var(--soft);color:var(--ink)}button.on{background:var(--t)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}.kp div{border-radius:12px;padding:10px;background:var(--soft);text-align:center;font-size:.85rem}.kp b{display:block;font-size:1.25rem;color:var(--b)}.kp small{color:var(--mut)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.86rem}td,th{border-bottom:1px solid var(--bd);padding:5px 7px;text-align:left;vertical-align:top}th{color:var(--mut)}
+.ch{display:inline-block;background:var(--soft);border-radius:8px;padding:0 6px;margin:1px;font-size:.78rem;white-space:nowrap}.bar{display:inline-block;height:9px;border-radius:5px;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:14px}.row>*{flex:1 1 300px}.res{background:linear-gradient(135deg,var(--b),var(--t));color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;margin-top:10px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:22px 0}.pn .btn.g{background:var(--soft);color:var(--ink)}
+.bc{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:.9rem}.bc input{accent-color:var(--b)}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:16px}ul{padding-left:20px}
+</style></head><body>
+<header><a class="brand" href="#home">💧 Groundwater Lab</a><nav><a href="#home">Home</a><a href="#m1">1 · Lagrange</a><a href="#m2">2 · Integration</a><a href="#m3">3 · Finite Diff</a><a href="#end">Results</a></nav></header>
+<main>
+
+<section class="page" id="home">
+<div class="hero"><div class="eyebrow">UBA1025 · NUMERICAL METHODS</div><h1>Computational Modelling of Groundwater Flow</h1>
+<p class="sub">Three simple numerical methods, one module at a time. Pick a module, move the sliders, watch the maths work.</p></div>
+<svg class="wave" viewBox="0 0 1200 50" preserveAspectRatio="none"><path fill="#0a84ff55" d="M0 25Q150 0 300 25T600 25T900 25T1200 25T1500 25T1800 25V50H0Z"><animateTransform attributeName="transform" type="translate" values="0 0;-600 0" dur="7s" repeatCount="indefinite"/></path></svg>
+<div class="cards">
+<a class="mc" href="#m1"><div class="ic">📈</div><h3>Module 1 · Lagrange</h3><p class="sub">Estimate the water level <b>between</b> wells.</p><span>Start →</span></a>
+<a class="mc" href="#m2"><div class="ic">📐</div><h3>Module 2 · Integration</h3><p class="sub">Find flow area and discharge Q from point data.</p><span>Start →</span></a>
+<a class="mc" href="#m3"><div class="ic">🧮</div><h3>Module 3 · Finite Difference</h3><p class="sub">Simulate the head map of a whole aquifer.</p><span>Start →</span></a></div>
+<div class="card"><b>How to use this lab</b><div class="steps" style="margin-top:8px"><div><b>1.</b> Open a module from the menu above.</div><div><b>2.</b> Read the 3 short steps.</div><div><b>3.</b> Move the controls and read the calculation and result box.</div></div></div>
+</section>
+
+<section class="page" id="m1">
+<div class="ph"><span class="badge">Module 1</span><h2>Lagrange Interpolation</h2><p class="sub">Goal: estimate the water level between wells.</p></div>
+<div class="card"><div class="steps"><div><b>1.</b> 5 wells give 5 known levels hᵢ.</div><div><b>2.</b> Each well has a weight Lᵢ(x): 1 at its own spot, 0 at the others.</div><div><b>3.</b> Level = Σ hᵢ · Lᵢ(x). Drag the slider.</div></div></div>
+<div class="card"><canvas id="c1"></canvas>
+<div class="ctl"><b>Point x =</b><input type="range" id="s1" min="0" max="1000" step="10" value="300"><b id="v1" style="min-width:60px">300 m</b></div>
+<div class="ctl"><span class="sub">Quick test points:</span><button class="g" data-x="100">100</button><button class="g" data-x="300">300</button><button class="g" data-x="600">600</button><button class="g" data-x="900">900</button></div>
+<div class="res" id="r1"></div></div>
+<div class="card"><b>Weight curves Lᵢ(x)</b> <span class="sub">dots = weights at your x</span><canvas id="c1b"></canvas></div>
+<div class="card"><b>Step-by-step calculation</b><div class="scroll" id="t1"></div></div>
+<div class="card"><b>Accuracy check at 4 unmeasured points</b><div id="t1b"></div></div>
+<div class="pn"><a class="btn g" href="#home">← Home</a><a class="btn" href="#m2">Next: Integration →</a></div>
+</section>
+
+<section class="page" id="m2">
+<div class="ph"><span class="badge">Module 2</span><h2>Numerical Integration</h2><p class="sub">Goal: discharge Q = K · i · A, where flow area A = ∫ b(x) dx.</p></div>
+<div class="card"><div class="steps"><div><b>1.</b> Cut the 400 m section into n equal strips (h = 400/n).</div><div><b>2.</b> Trapezoid joins points with lines; Simpson uses small parabolas.</div><div><b>3.</b> Add the area, multiply by K·i. More strips means less error.</div></div></div>
+<div class="card"><canvas id="c2"></canvas>
+<div class="ctl"><button id="bt" class="g">Trapezoidal</button><button id="bs" class="on">Simpson 1/3</button></div>
+<div class="ctl"><b>Strips n =</b><input type="range" id="s2" min="2" max="32" step="2" value="8"><b id="v2">8</b></div>
+<div class="ctl"><b>K =</b><input type="range" id="sk" min="5" max="50" step="1" value="20"><b id="vk">20 m/day</b></div>
+<div class="ctl"><b>Gradient i =</b><input type="range" id="sg" min="1" max="10" step="1" value="4"><b id="vg">0.002</b></div>
+<div class="kp" id="k2"></div><div class="res" id="r2"></div></div>
+<div class="card"><b>Step-by-step calculation</b><div id="t2" class="scroll"></div></div>
+<div class="card"><b>Error comparison</b><div id="e2"></div></div>
+<div class="pn"><a class="btn g" href="#m1">← Lagrange</a><a class="btn" href="#m3">Next: Finite Difference →</a></div>
+</section>
+
+<section class="page" id="m3">
+<div class="ph"><span class="badge">Module 3</span><h2>Finite Difference (Gauss–Seidel)</h2><p class="sub">Goal: head at every node of an 11 × 11 aquifer grid from ∂²h/∂x² + ∂²h/∂y² = 0.</p></div>
+<div class="card"><div class="steps"><div><b>1.</b> Fix the 4 edges (set them below).</div><div><b>2.</b> Every inside node becomes the average of its 4 neighbours.</div><div><b>3.</b> Repeat until change &lt; 0.0001 m. Orange dots show flow. Click a node.</div></div></div>
+<div class="card"><div class="row"><div><canvas id="c3" style="cursor:pointer"></canvas></div>
+<div><b>Boundary heads (m)</b><div class="bc" id="bcs" style="margin:6px 0 10px"></div>
+<div class="ctl"><button id="bp">▶ Run</button><button id="bn" class="g">Step</button><button id="bq" class="g">Solve</button><button id="br" class="g">Reset</button></div>
+<div class="kp" id="k3"></div></div></div>
+<div class="res" id="r3"></div></div>
+<div class="card"><b>Convergence</b> <span class="sub">log₁₀(max change) per iteration; dashed line = tolerance</span><canvas id="c4"></canvas></div>
+<div class="card" id="i3"></div>
+<div class="pn"><a class="btn g" href="#m2">← Integration</a><a class="btn" href="#end">See results →</a></div>
+</section>
+
+<section class="page" id="end">
+<div class="ph"><span class="badge">Summary</span><h2>Results &amp; Discussion</h2><p class="sub">Live values computed by the code in this lab.</p></div>
+<div class="card scroll" id="rs"></div>
+<div class="card"><b>Conclusion</b><ul><li>Lagrange interpolation estimates levels between wells accurately.</li><li>Simpson’s rule gives the most accurate discharge from point data.</li><li>Finite differences simulate head where no exact solution exists.</li><li>Together they give a simple, low-cost way to model groundwater flow.</li></ul></div>
+<div class="card"><b>Future scope</b><ul><li>Real observation-well data</li><li>Transient (time-dependent) flow</li><li>Pumping wells and rainfall recharge</li><li>Finite elements for irregular boundaries</li></ul><p class="sub">Sample data is used for demonstration.</p></div>
+<div class="pn"><a class="btn g" href="#m3">← Finite Difference</a><a class="btn" href="#home">Home</a></div>
+</section>
+</main>
+<footer>Kambham Harsha Vardhan Reddy (192425228) · Pathan Imran Khan (192525062) · Uddandam Neeraj Nath (192525311)<br>Guided by Dr.G.Anitha</footer>
+<script>
+const $=i=>document.getElementById(i),f=(v,d=2)=>v.toFixed(d),V=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const dpr=Math.min(devicePixelRatio||1,2),cv=(id,w,h)=>{const c=$(id);c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);return x};
+const WC=['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6'];let cur='home';
+/* ===== MODULE 1 ===== */
+const X=[0,250,500,750,1000],H=[50,47.7,45.28,42.72,40],ref=x=>Math.sqrt(2500-.9*x);
+const Li=(i,x)=>X.reduce((p,xj,j)=>j==i?p:p*(x-xj)/(X[i]-xj),1),P=x=>H.reduce((s,h,i)=>s+h*Li(i,x),0);
+const a=cv('c1',900,320),a2=cv('c1b',900,150),px=x=>40+x*.82,py=h=>296-(h-36)*14,ly=l=>115-l*75;let x1=300,mx=0;
+[100,300,600,900].forEach(x=>mx=Math.max(mx,Math.abs(P(x)-ref(x))));
+function t1(){const x=x1,ink=V('--ink');$('s1').value=x;$('v1').textContent=x+' m';a.clearRect(0,0,900,320);
+a.fillStyle=V('--soil');a.fillRect(0,56,900,264);a.fillStyle='#65c466';a.fillRect(0,50,900,8);
+a.beginPath();a.moveTo(px(0),300);for(let k=0;k<=1000;k+=10)a.lineTo(px(k),py(P(k)));a.lineTo(px(1000),300);a.closePath();
+const g=a.createLinearGradient(0,90,0,300);g.addColorStop(0,'#6ad0ff');g.addColorStop(1,'#0a5fd0');a.fillStyle=g;a.fill();
+a.setLineDash([6,5]);a.strokeStyle='#ff8a3d';a.lineWidth=2.5;a.beginPath();for(let k=0;k<=1000;k+=10)a[k?'lineTo':'moveTo'](px(k),py(ref(k)));a.stroke();a.setLineDash([]);
+a.font='12px system-ui';a.textAlign='center';X.forEach((xx,i)=>{a.strokeStyle=V('--mut');a.lineWidth=1.5;a.strokeRect(px(xx)-7,56,14,244);a.beginPath();a.arc(px(xx),py(H[i]),6,0,7);a.fillStyle=WC[i];a.fill();a.strokeStyle='#fff';a.stroke();
+a.fillStyle=ink;a.fillText('Well '+(i+1)+' · '+H[i]+' m',px(xx),34);a.fillText(xx+' m',px(xx),316)});
+const e=P(x);a.strokeStyle=ink;a.setLineDash([4,4]);a.beginPath();a.moveTo(px(x),56);a.lineTo(px(x),300);a.stroke();a.setLineDash([]);
+a.beginPath();a.arc(px(x),py(e),8,0,7);a.fillStyle='#ff8a3d';a.fill();a.strokeStyle='#fff';a.lineWidth=2.5;a.stroke();
+a.fillStyle='#fff';a.font='bold 14px system-ui';a.textAlign=x>800?'right':'left';a.fillText('h = '+f(e)+' m',px(x)+(x>800?-14:14),py(e)+28);
+a.textAlign='left';a.font='12px system-ui';a.fillStyle='#ffd7b8';a.fillText('- - reference',720,78);a.fillStyle='#fff';a.fillText('━ Lagrange water table',720,94);
+a2.clearRect(0,0,900,150);a2.strokeStyle=V('--bd');a2.beginPath();a2.moveTo(40,ly(0));a2.lineTo(860,ly(0));a2.stroke();a2.font='12px system-ui';
+WC.forEach((c,i)=>{a2.strokeStyle=c;a2.lineWidth=2;a2.beginPath();for(let k=0;k<=1000;k+=10)a2[k?'lineTo':'moveTo'](px(k),ly(Li(i,k)));a2.stroke();a2.fillStyle=c;a2.fillText('L'+(i+1),46+i*40,14);a2.beginPath();a2.arc(px(x),ly(Li(i,x)),5,0,7);a2.fill()});
+a2.strokeStyle=ink;a2.setLineDash([4,4]);a2.beginPath();a2.moveTo(px(x),0);a2.lineTo(px(x),150);a2.stroke();a2.setLineDash([]);
+let s='<table><tr><th>Well<th>hᵢ (m)<th>Lᵢ(x) = Π (x−xⱼ)/(xᵢ−xⱼ)<th>Lᵢ<th>hᵢ × Lᵢ</tr>',tot=0;
+H.forEach((h,i)=>{const L=Li(i,x),c=h*L;tot+=c;s+=`<tr><td style="color:${WC[i]}"><b>${i+1}</b> (x=${X[i]})<td>${h}<td>${X.map((xj,j)=>j==i?'':`<span class=ch>(${x}−${xj})/(${X[i]}−${xj})</span>`).join('')}<td>${f(L,4)} <span class=bar style="width:${Math.min(Math.abs(L)*60,110)}px;background:${L<0?'#f87171':WC[i]}"></span><td>${f(c,3)}</tr>`});
+$('t1').innerHTML=s+`<tr><td colspan=4><b>P(x) = Σ hᵢ·Lᵢ</b><td><b>${f(tot,3)} m</b></tr><tr><td colspan=4>Reference value<td>${f(ref(x),3)} m</tr></table>`;
+$('r1').textContent=`At x = ${x} m the estimated level is ${f(tot,3)} m (reference ${f(ref(x),3)} m, error ${f(Math.abs(tot-ref(x))*1000,1)} mm).`;
+let tb='<table><tr><th>x (m)<th>Lagrange<th>Reference<th>Error</tr>';[100,300,600,900].forEach(q=>tb+=`<tr><td>${q}<td>${f(P(q))}<td>${f(ref(q))}<td>${f(Math.abs(P(q)-ref(q))*1000,1)} mm</tr>`);
+$('t1b').innerHTML=tb+`</table><p class=sub>Max error = <b>${f(mx*1000,1)} mm</b>; error is zero at every well.</p>`}
+$('s1').oninput=e=>{x1=+e.target.value;t1()};document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{x1=+b.dataset.x;t1()});
+/* ===== MODULE 2 ===== */
+const b=x=>10+12*Math.sin(Math.PI*x/400),EX=4000+9600/Math.PI;let md='s';
+const trap=n=>{const h=400/n;let s=b(0)+b(400);for(let i=1;i<n;i++)s+=2*b(i*h);return h/2*s},simp=n=>{const h=400/n;let s=b(0)+b(400);for(let i=1;i<n;i++)s+=(i%2?4:2)*b(i*h);return h/3*s};
+const c2=cv('c2',900,320),qx=x=>50+x*2.05,qy=v=>290-v*10.5;
+function d2(){const n=+$('s2').value,K=+$('sk').value,G=+$('sg').value/500,h=400/n;$('v2').textContent=n;$('vk').textContent=K+' m/day';$('vg').textContent=G.toFixed(3);
+c2.clearRect(0,0,900,320);c2.fillStyle=V('--soil');c2.fillRect(0,0,900,290);
+c2.beginPath();c2.moveTo(qx(0),290);for(let k=0;k<=400;k+=4)c2.lineTo(qx(k),qy(b(k)));c2.lineTo(qx(400),290);c2.fillStyle='#8fd3ff';c2.fill();
+if(md=='t')for(let i=0;i<n;i++){c2.beginPath();c2.moveTo(qx(i*h),290);c2.lineTo(qx(i*h),qy(b(i*h)));c2.lineTo(qx((i+1)*h),qy(b((i+1)*h)));c2.lineTo(qx((i+1)*h),290);c2.closePath();c2.fillStyle='#ff8a3d88';c2.fill();c2.strokeStyle='#ea580c';c2.lineWidth=1.5;c2.stroke()}
+else for(let i=0;i<n;i+=2){const x0=i*h,y0=b(x0),y1=b(x0+h),y2=b(x0+2*h);c2.beginPath();c2.moveTo(qx(x0),290);for(let s=0;s<=20;s++){const u=s/10,v=y0*(u-1)*(u-2)/2-y1*u*(u-2)+y2*u*(u-1)/2;c2.lineTo(qx(x0+u*h),qy(v))}c2.lineTo(qx(x0+2*h),290);c2.closePath();c2.fillStyle=i%4?'#0fb5a666':'#0fb5a699';c2.fill();c2.strokeStyle='#0d9488';c2.lineWidth=1.5;c2.stroke()}
+c2.strokeStyle='#0a84ff';c2.lineWidth=2.5;c2.beginPath();for(let k=0;k<=400;k+=4)c2[k?'lineTo':'moveTo'](qx(k),qy(b(k)));c2.stroke();
+c2.font='11px system-ui';c2.textAlign='center';const ink=V('--ink');for(let i=0;i<=n;i++){c2.beginPath();c2.arc(qx(i*h),qy(b(i*h)),4,0,7);c2.fillStyle=ink;c2.fill();if(n<=16)c2.fillText(f(b(i*h)),qx(i*h),qy(b(i*h))-9)}
+c2.fillStyle=V('--mut');c2.font='12px system-ui';for(let k=0;k<=400;k+=50)c2.fillText(k,qx(k),308);c2.textAlign='left';c2.fillText('thickness b (m) vs distance x (m); shaded = flow area A',54,18);
+const T=trap(n),S=simp(n),eT=Math.abs(T-EX)/EX*100,eS=Math.abs(S-EX)/EX*100,A=md=='s'?S:T,fac=md=='s'?3:2;
+$('k2').innerHTML=`<div><small>Exact A</small><b>${f(EX,1)}</b>m²</div><div><small>Trapezoid A</small><b>${f(T,1)}</b>error ${f(eT)}%</div><div><small>Simpson A</small><b>${f(S,1)}</b>error ${f(eS,3)}%</div><div><small>Q = K·i·A</small><b>${f(K*G*A,2)}</b>m³/day</div>`;
+$('r2').textContent=`${md=='s'?'Simpson':'Trapezoidal'} gives A = ${f(A,1)} m², so discharge Q = ${f(K*G*A,2)} m³/day.`;
+let w='',sm=0;for(let i=0;i<=n;i++){const k=i==0||i==n?1:md=='s'?(i%2?4:2):2;sm+=k*b(i*h);if(n<=16)w+=`<span class=ch>${f(b(i*h))}×${k}</span>`}
+$('t2').innerHTML=`<p><b>${md=='s'?'Simpson 1/3':'Trapezoidal'}:</b> A = h/${fac} × Σ(weight × b), h = ${h} m<br>${w}<br>Σ = ${f(sm)} → A = ${f(h/fac,2)} × ${f(sm)} = <b>${f(A,1)} m²</b><br>Q = ${K} × ${G.toFixed(3)} × ${f(A,1)} = <b>${f(K*G*A,2)} m³/day</b></p>`;
+const mxE=Math.max(eT,eS,1e-9);$('e2').innerHTML=[['Trapezoid',eT,'#ff8a3d'],['Simpson',eS,'#0fb5a6']].map(r=>`<p style="margin:6px 0">${r[0]}: <b>${f(r[1],3)}%</b><br><span class=bar style="height:12px;width:${Math.max(3,r[1]/mxE*100)}%;background:${r[2]}"></span></p>`).join('')+(eS>1e-9?`<p class=sub>Simpson is about <b>${f(eT/eS,0)}×</b> more accurate here.</p>`:'')}
+$('bt').onclick=()=>{md='t';$('bt').className='on';$('bs').className='g';d2()};$('bs').onclick=()=>{md='s';$('bs').className='on';$('bt').className='g';d2()};['s2','sk','sg'].forEach(i=>$(i).oninput=d2);
+/* ===== MODULE 3 ===== */
+const N=11,D={L:50,R:40,T:46,B:44},bc={...D};let g,it,hist,run=0,sel=[5,5],pt=[];
+const mk=q=>{const m=(q.L+q.R+q.T+q.B)/4,G=Array.from({length:N},()=>Array(N).fill(m));for(let k=0;k<N;k++){G[0][k]=q.T;G[N-1][k]=q.B}for(let k=0;k<N;k++){G[k][0]=q.L;G[k][N-1]=q.R}return G};
+const st=G=>{let e=0;for(let r=1;r<N-1;r++)for(let c=1;c<N-1;c++){const v=(G[r+1][c]+G[r-1][c]+G[r][c+1]+G[r][c-1])/4;e=Math.max(e,Math.abs(v-G[r][c]));G[r][c]=v}return e};
+const rst=()=>{g=mk(bc);it=0;hist=[];run=0;$('bp').textContent='▶ Run'},step=()=>{hist.push(st(g));it++},done=()=>hist.length&&hist[hist.length-1]<1e-4;
+$('bcs').innerHTML=[['L','River (left)'],['R','Canal (right)'],['T','Top'],['B','Bottom']].map(([k,n])=>`<span>${n}</span><input type="range" min="30" max="60" value="${bc[k]}" data-k="${k}"><b id="b${k}">${bc[k]}</b>`).join('');
+document.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{bc[i.dataset.k]=+i.value;$('b'+i.dataset.k).textContent=i.value;rst()});
+const c3=cv('c3',440,440),c4=cv('c4',900,150);for(let i=0;i<150;i++)pt.push({x:Math.random()*10,y:Math.random()*10,l:i});
+const lerp=(t,A,B)=>A.map((v,i)=>Math.round(v+t*(B[i]-v)));
+function d3(){const lo=Math.min(bc.L,bc.R,bc.T,bc.B),hi=Math.max(bc.L,bc.R,bc.T,bc.B),tt=v=>hi>lo?Math.max(0,Math.min(1,(v-lo)/(hi-lo))):0;c3.clearRect(0,0,440,440);c3.textAlign='center';
+for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=tt(g[r][c]);c3.fillStyle=`rgb(${lerp(t,[214,243,255],[10,95,209])})`;c3.fillRect(c*40,r*40,40,40);c3.strokeStyle='#ffffff99';c3.strokeRect(c*40,r*40,40,40);c3.fillStyle=t>.5?'#fff':'#0b2540';c3.font=((r%10==0||c%10==0)?'bold ':'')+'11px system-ui';c3.fillText(f(g[r][c],1),c*40+20,r*40+24)}
+c3.strokeStyle='#ff8a3d';c3.lineWidth=3;c3.strokeRect(sel[1]*40+1,sel[0]*40+1,38,38);
+pt.forEach(p=>{const r=Math.round(p.y),c=Math.round(p.x),vx=g[r][Math.max(c-1,0)]-g[r][Math.min(c+1,10)],vy=g[Math.max(r-1,0)][c]-g[Math.min(r+1,10)][c],nx=p.x+vx*.05,ny=p.y+vy*.05;
+c3.strokeStyle='#ff8a3dcc';c3.lineWidth=2.2;c3.beginPath();c3.moveTo(p.x*40+20,p.y*40+20);c3.lineTo(nx*40+20,ny*40+20);c3.stroke();c3.beginPath();c3.arc(nx*40+20,ny*40+20,2.4,0,7);c3.fillStyle='#ff8a3d';c3.fill();
+p.x=nx;p.y=ny;if(--p.l<0||nx<0||nx>10||ny<0||ny>10){p.x=Math.random()*10;p.y=Math.random()*10;p.l=120+Math.random()*100}});
+c4.clearRect(0,0,900,150);const ty=v=>10+(1-v)/6*120;c4.strokeStyle='#ef4444';c4.setLineDash([5,4]);c4.beginPath();c4.moveTo(40,ty(-4));c4.lineTo(890,ty(-4));c4.stroke();c4.setLineDash([]);
+c4.strokeStyle='#0a84ff';c4.lineWidth=2.5;c4.beginPath();hist.forEach((e,i)=>c4[i?'lineTo':'moveTo'](40+i/Math.max(hist.length,70)*840,ty(Math.max(-5,Math.log10(e)))));c4.stroke();c4.fillStyle=V('--mut');c4.font='11px system-ui';c4.textAlign='left';c4.fillText('iterations →',790,146);c4.fillText('0',24,ty(0)+4);c4.fillText('−4',20,ty(-4)-3);
+$('k3').innerHTML=`<div><small>Iteration</small><b>${it}</b></div><div><small>Max change</small><b>${it?hist[it-1].toExponential(1):'–'}</b>m</div><div><small>Centre head</small><b>${f(g[5][5])}</b>m</div><div><small>Status</small><b style="font-size:1rem">${done()?'✓ Converged':'Iterating'}</b></div>`;
+$('r3').textContent=done()?`Converged in ${it} iterations. Water flows from the ${bc.L>bc.R?'river':'canal'} (${Math.max(bc.L,bc.R)} m) towards the ${bc.L>bc.R?'canal':'river'} (${Math.min(bc.L,bc.R)} m).`:'Press Run or Solve to iterate until the change is below 0.0001 m.';
+const[r,c]=sel;$('i3').innerHTML=(r%10&&c%10)?`<b>Node (row ${r}, col ${c})</b>: h = ¼(N+S+E+W) = ¼(${f(g[r-1][c])} + ${f(g[r+1][c])} + ${f(g[r][c+1])} + ${f(g[r][c-1])}) = <b>${f((g[r-1][c]+g[r+1][c]+g[r][c+1]+g[r][c-1])/4,3)} m</b> <span class=sub>(stored ${f(g[r][c],3)})</span>`:`<b>Boundary node</b>: fixed head ${g[r][c]} m. Click an inside node to see its calculation.`}
+$('c3').onclick=e=>{const R=$('c3').getBoundingClientRect();sel=[Math.floor((e.clientY-R.top)/R.height*N),Math.floor((e.clientX-R.left)/R.width*N)]};
+$('bp').onclick=()=>{run=!run;$('bp').textContent=run?'⏸ Pause':'▶ Run'};$('bn').onclick=()=>{run=0;$('bp').textContent='▶ Run';step()};$('bq').onclick=()=>{while(!done()&&it<2000)step()};$('br').onclick=rst;
+/* ===== SUMMARY + ROUTER ===== */
+function sum(){const G=mk(D);let n=0,e=1;while(e>=1e-4&&n<2000){e=st(G);n++}
+$('rs').innerHTML=`<table><tr><th>Module<th>Method<th>Key result</tr><tr><td>1<td>Lagrange interpolation<td>Max error ${f(mx*1000,1)} mm, zero at every well</tr><tr><td>2<td>Simpson’s 1/3 rule (n = 8)<td>Q = ${f(20*.002*simp(8),2)} m³/day · error ${f(Math.abs(simp(8)-EX)/EX*100,2)}% (Trapezoid ${f(Math.abs(trap(8)-EX)/EX*100,2)}%)</tr><tr><td>3<td>Gauss–Seidel FDM<td>${n} iterations · centre head ${f(G[5][5])} m · flow river → canal</tr></table>`}
+const PG=['home','m1','m2','m3','end'];
+function route(){let h=location.hash.slice(1);if(!PG.includes(h))h='home';cur=h;PG.forEach(p=>{$(p).classList.toggle('on',p==h);const l=document.querySelector(`nav a[href="#${p}"]`);if(l)l.classList.toggle('on',p==h)});scrollTo(0,0);if(h=='m1')t1();if(h=='m2')d2();if(h=='end')sum()}
+addEventListener('hashchange',route);rst();route();let fr=0;
+(function tick(){fr++;if(cur=='m3'){if(run&&fr%6==0){if(done()||it>=2000){run=0;$('bp').textContent='▶ Run'}else step()}d3()}requestAnimationFrame(tick)})();
+</script></body></html>
